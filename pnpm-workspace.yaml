@@ -1,4 +1,4 @@
-# Ensure dependencies are at least 3 days old before releasing (Protects against malware)
+# Ensure dependencies are at least 3 days old before installing (Protects against malware)
 minimumReleaseAge: 4320
 trustPolicy: no-downgrade
 trustPolicyExclude:

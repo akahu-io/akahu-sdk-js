@@ -50,7 +50,7 @@ Using a package manager (pick one):
 
 ```
 npm install akahu
-pnpm install akahu
+pnpm add akahu
 yarn add akahu
 ```
 
