@@ -270,7 +270,7 @@ export type Account = {
 
   /**
    * A list of authorised payment consents associated with this account.
-   * 
+   *
    * This is only present for apps that have been migrated to support the new payment consent model.
    */
   payment_consents?: AccountPaymentConsent[] | undefined;
