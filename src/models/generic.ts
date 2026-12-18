@@ -37,7 +37,6 @@ export type Paginated<T> = {
  */
 export type Cursor = string | null | undefined;
 
-
 /**
  * Additional options for a POST request
  */
@@ -51,4 +50,4 @@ export type PostRequestOptions = {
    * @default auto generated random string
    */
   idempotencyKey?: string;
-}
+};

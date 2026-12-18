@@ -9,15 +9,16 @@
     "/dist"
   ],
   "scripts": {
-    "build": "npm run build:clean && npm run build:package && npm run build:types",
+    "build": "pnpm run build:clean && pnpm run build:package && pnpm run build:types",
     "build:clean": "rm -rf dist",
     "build:package": "rollup -c",
     "build:types": "tsc --project tsconfig.build.json",
-    "docs": "rm -rf docs/* && npx typedoc",
-    "prettier": "prettier --write src/",
+    "docs": "rm -rf docs/* && typedoc",
+    "lint": "prettier --check src/",
+    "lint:fix": "prettier --write src/",
     "test": "jest",
-    "preversion": "npm run test",
-    "version": "node scripts/version.js && npm run build && npm run docs && git add -A docs src/version.ts",
+    "preversion": "pnpm run lint && pnpm run test",
+    "version": "node scripts/version.js && pnpm run build && pnpm run docs && git add -A docs src/version.ts",
     "postversion": "git push -u origin HEAD && git push --tags"
   },
   "prettier": {
@@ -25,7 +26,6 @@
     "bracketSpacing": true,
     "embeddedLanguageFormatting": "auto",
     "htmlWhitespaceSensitivity": "css",
-    "jsxBracketSameLine": false,
     "parser": "typescript",
     "printWidth": 80,
     "proseWrap": "preserve",
@@ -57,6 +57,9 @@
     "collectCoverage": true,
     "coverageDirectory": "coverage"
   },
+  "dependencies": {
+    "axios": "^1.20.0"
+  },
   "devDependencies": {
     "@babel/preset-env": "^7.29.7",
     "@babel/preset-typescript": "^7.29.7",
@@ -74,7 +77,16 @@
     "typedoc-plugin-no-inherit": "^1.4.0",
     "typescript": "^5.4.5"
   },
-  "dependencies": {
-    "axios": "^1.20.0"
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": ">=24.22.1 <25.0.0",
+      "onFail": "error"
+    },
+    "packageManager": {
+      "name": "pnpm",
+      "version": ">=12.29.0 <13.0.0",
+      "onFail": "error"
+    }
   }
 }

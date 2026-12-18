@@ -1,0 +1,6 @@
+# Ensure dependencies are at least 3 days old before installing (Protects against malware)
+minimumReleaseAge: 4320
+trustPolicy: no-downgrade
+trustPolicyExclude:
+  - semver@6.3.1
+  - rollup@2.80.0

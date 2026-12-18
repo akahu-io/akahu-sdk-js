@@ -2,18 +2,28 @@
 This document is intended to assist in the continued maintenance and development of this SDK.
 It is used to document the dev, build, and deploy workflow and configurations for this project.
 
+- [Setup](#setup)
 - [Command reference](#command-reference)
 - [Build and packaging](#build-and-packaging)
 - [Documentation build](#documentation-build)
 - [Publishing to npm](#publishing-to-npm)
 
+## Setup
+This project uses [pnpm](https://pnpm.io). The required Node.js and pnpm versions are set in
+`devEngines` in `package.json`. Install dependencies with `pnpm install`.
+
+`pnpm-workspace.yaml` only installs package versions that have been published for at least 3 days,
+and blocks versions with weaker publish trust than earlier releases (`trustPolicy: no-downgrade`).
+
 ## Command reference
 
-| Command           | Description                                                               |
-|:------------------|:--------------------------------------------------------------------------|
-| `npm run build`   | Runs a full production build of the project. Output is written to `dist/` |
-| `npm run test`    | Runs the test suite located under `__tests__/`                            |
-| `npm run docs`    | Builds the API documentation. Output is written to `docs/`                |
+| Command             | Description                                                                 |
+|:--------------------|:----------------------------------------------------------------------------|
+| `pnpm run build`    | Runs a full production build of the project. Output is written to `dist/`   |
+| `pnpm run test`     | Runs the test suite located under `__tests__/`                              |
+| `pnpm run docs`     | Builds the API documentation. Output is written to `docs/`                  |
+| `pnpm run lint`     | Checks formatting of `src/` with Prettier. Exits non-zero if files need it  |
+| `pnpm run lint:fix` | Formats `src/` with Prettier in place                                       |
 
 
 ## Build and packaging
@@ -89,6 +99,6 @@ types. Relevant discussions:
 Use the following process to publish a new SDK version to npm:
 - Checkout latest `master` branch
 - Add relevant changelog entries to README
-- Run [`npm version [major | minor | patch]`](https://docs.npmjs.com/cli/v7/commands/npm-version)
-- Run [`npm publish`](https://docs.npmjs.com/cli/v7/commands/npm-publish) (requires `npm login`)
+- Run [`pnpm version [major | minor | patch]`](https://pnpm.io/cli/version)
+- Run [`pnpm publish`](https://pnpm.io/cli/publish) (requires `pnpm login`)
 - Create a PR for the new version changes

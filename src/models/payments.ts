@@ -1,4 +1,9 @@
-export type PaymentPeriodFrequency = "DAILY" | "WEEKLY" | "FORTNIGHTLY" | "MONTHLY" | "ANNUALLY";
+export type PaymentPeriodFrequency =
+  | "DAILY"
+  | "WEEKLY"
+  | "FORTNIGHTLY"
+  | "MONTHLY"
+  | "ANNUALLY";
 
 /**
  * The periodic payment limit for a consent, e.g. no more than $50 daily
@@ -6,7 +11,7 @@ export type PaymentPeriodFrequency = "DAILY" | "WEEKLY" | "FORTNIGHTLY" | "MONTH
 export type PaymentConsentPeriodicLimit = {
   amount: number;
   frequency: PaymentPeriodFrequency;
-}
+};
 
 /**
  * The payee details for a payment consent

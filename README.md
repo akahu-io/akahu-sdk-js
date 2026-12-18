@@ -46,16 +46,11 @@ You will need to use these credentials when interacting with Akahu API endpoints
 
 ## Installation
 
-Using `npm`:
+Using a package manager (pick one):
 
 ```
 npm install akahu
-```
-
-
-Using `yarn`:
-
-```
+pnpm add akahu
 yarn add akahu
 ```
 
