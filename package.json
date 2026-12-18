@@ -9,15 +9,16 @@
     "/dist"
   ],
   "scripts": {
-    "build": "npm run build:clean && npm run build:package && npm run build:types",
+    "build": "pnpm run build:clean && pnpm run build:package && pnpm run build:types",
     "build:clean": "rm -rf dist",
     "build:package": "rollup -c",
     "build:types": "tsc --project tsconfig.build.json",
-    "docs": "rm -rf docs/* && npx typedoc",
-    "prettier": "prettier --write src/",
+    "docs": "rm -rf docs/* && typedoc",
+    "lint": "prettier --check src/",
+    "lint:fix": "prettier --write src/",
     "test": "jest",
-    "preversion": "npm run test",
-    "version": "node scripts/version.js && npm run build && npm run docs && git add -A docs src/version.ts",
+    "preversion": "pnpm run test",
+    "version": "node scripts/version.js && pnpm run build && pnpm run docs && git add -A docs src/version.ts",
     "postversion": "git push -u origin HEAD && git push --tags"
   },
   "prettier": {
@@ -25,7 +26,6 @@
     "bracketSpacing": true,
     "embeddedLanguageFormatting": "auto",
     "htmlWhitespaceSensitivity": "css",
-    "jsxBracketSameLine": false,
     "parser": "typescript",
     "printWidth": 80,
     "proseWrap": "preserve",
